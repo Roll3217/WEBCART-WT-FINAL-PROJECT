@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCart | Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1 class="logo">Web<span>Cart</span></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html">Category</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="login-page">
+    <div class="login-box">
+      <h2>Login to WebCart</h2>
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email" required />
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required />
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <p id="loginMessage"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Need help? <a href="contact.html" class="footer-btn">Contact Us</a></p>
+
+    <div class="socials">
+      <a href="https://www.instagram.com/mukesh.singh125279" target="_blank" rel="noopener noreferrer">Instagram</a> |
+      <a href="https://www.facebook.com/mukesh.singh125279" target="_blank" rel="noopener noreferrer">Facebook</a> |
+      <a href="https://wa.me/919876543210?text=Hello%20I%20would%20like%20to%20know%20more%20about%20your%20products." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+
+    <p class="copy">© 2025 WebCart. All Rights Reserved.</p>
+  </footer>
+
+  <div id="popup" class="popup" style="display:none;">
+    <div class="popup-content">
+      <h3 id="popup-title">Message</h3>
+      <p id="popup-msg">This is a popup message.</p>
+      <button class="btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const popup = document.getElementById("popup");
+    const popupTitle = document.getElementById("popup-title");
+    const popupMsg = document.getElementById("popup-msg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (email === "" || password === "") {
+        showPopup("Error", "⚠️ Please fill in all fields!");
+        return;
+      }
+
+      // ✅ Allow only mukesh@gmail.com
+      const emailPattern = /^mukesh@gmail\.com$/;
+      if (!emailPattern.test(email)) {
+        showPopup("Invalid Email", "❌ Please enter the correct email: mukesh@gmail.com");
+        return;
+      }
+
+      if (password.length < 4) {
+        showPopup("Weak Password", "❌ Password must be at least 4 characters long!");
+        return;
+      }
+
+      // ✅ Correct credentials
+      const demoEmail = "mukesh@gmail.com";
+      const demoPass = "1234";
+
+      if (email === demoEmail && password === demoPass) {
+        showPopup("Success", "✅ Login successful! Redirecting...");
+        setTimeout(() => (window.location.href = "index.html"), 1500);
+      } else {
+        showPopup("Login Failed", "❌ Incorrect email or password!");
+      }
+    });
+
+    function showPopup(title, msg) {
+      popupTitle.textContent = title;
+      popupMsg.textContent = msg;
+      popup.style.display = "flex";
+    }
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

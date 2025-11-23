@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebCart | Order Confirmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="offer">🚚 Free shipping on all orders over $500! For a limited time only 🎉</p>
+    <nav>
+      <h1 class="logo">Web<span>Cart</span></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html">Category</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="thankyou">
+  <div class="thankyou-box">
+    <div class="checkmark">✓</div>
+    <h2>Thank You!</h2>
+    <p>Your order was placed successfully 🎉</p>
+    <p class="order-id">Order ID: <strong id="order-id"></strong></p>
+    <div class="buttons">
+      <a href="index.html" class="btn">Back to Home</a>
+      <a href="category.html" class="btn light">Shop More</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Function to generate random Order ID
+  function generateOrderId() {
+    const prefix = "WC";
+    const randomNum = Math.floor(1000 + Math.random() * 9000); // random 4-digit number
+    return `#${prefix}${randomNum}`;
+  }
+
+  // Set random Order ID on page load
+  document.getElementById("order-id").textContent = generateOrderId();
+</script>
+
+  <footer>
+    <p>Need help? <a href="contact.html" class="footer-btn">Contact Us</a></p>
+    <div class="socials">
+      <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">WhatsApp</a>
+    </div>
+    <p class="copy">© 2025 WebCart. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

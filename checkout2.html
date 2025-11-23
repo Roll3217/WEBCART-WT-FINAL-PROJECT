@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebCart | Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="offer">🚚 Free shipping on all orders over $500! For a limited time only 🎉</p>
+    <nav>
+      <h1 class="logo">Web<span>Cart</span></h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html">Category</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="checkout">
+    <h2>Checkout</h2>
+    <div class="checkout-container">
+      <div class="checkout-left">
+        <h3>Billing Details</h3>
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <label>Address</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+      </div>
+
+      <div class="checkout-right">
+        <h3>Your Order</h3>
+        <div class="order-item">
+        <img src="data:image/jpeg;base64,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" alt="Wireless Earbuds">
+      <div>
+            <p>Wireless Earbuds</p>
+            <p class="price"></p>
+          </div>
+        </div>
+        <div class="order-total">
+          <p><span>price</span><span>$79</span></p>
+          <p class="final"><span>offer price</span><span>$59</span></p>
+        </div>
+        <button class="btn" onclick="validateForm()">Place Order</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Need help? <a href="contact.html" class="footer-btn">Contact Us</a></p>
+    <div class="socials">
+      <a href="https://www.instagram.com/mukesh.singh125279" target="_blank">Instagram</a> |
+      <a href="https://www.facebook.com/mukesh.singh125279" target="_blank">Facebook</a> |
+      <a href="https://wa.me/919876543210?text=Hello%20I%20would%20like%20to%20know%20more%20about%20your%20products." target="_blank">WhatsApp</a>
+    </div>
+    <p class="copy">© 2025 WebCart. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Load product from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const productName = urlParams.get('product');
+    const productPrice = urlParams.get('price');
+    const productImg = urlParams.get('img');
+
+    if (productName && productPrice && productImg) {
+      document.querySelector('.order-item img').src = productImg;
+      document.querySelector('.order-item img').alt = productName;
+      document.querySelector('.order-item p').textContent = productName.charAt(0).toUpperCase() + productName.slice(1);
+      document.querySelector('.order-item .price').textContent = `$${productPrice}`;
+      document.querySelector('.order-total span:last-child').textContent = `$${productPrice}`;
+      document.querySelector('.order-total .final span:last-child').textContent = `$${productPrice}`;
+    }
+
+    // Validate billing form and Gmail format
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+      if (!name || !email || !address) {
+        alert("⚠️ You cannot proceed without filling all billing details.");
+      } else if (!gmailRegex.test(email)) {
+        alert("⚠️ Please enter a valid Gmail address ending with @gmail.com.");
+      } else {
+        window.location.href = "thankyou.html";
+      }
+    }
+  </script>
+
+</body>
+</html>
